@@ -1,0 +1,68 @@
+# SecondOS: public system_ext policy for the Montblanc Summit 3 (bluefish).
+#
+# The stock vendor policy (plat_pub_versioned.cil, Wear OS 074) refers to these
+# system_ext types through their versioned attributes (<type>_30_0). Without the
+# types, the attributes stay empty: e.g. the sidekick graphics HAL could not find
+# the wrist orientation HAL, the BG co-processor reset and the watch crashed.
+# Names and attributes follow the stock system_ext policy.
+
+# Wear OS HALs in the vendor partition (vendor.google_clockwork.*).
+hal_attribute(wristorientation)
+hal_attribute(lefty)
+
+type hal_lefty_hwservice, hwservice_manager_type;
+type hal_wristorientation_hwservice, hwservice_manager_type;
+type vendor_hal_atfwd_hwservice, coredomain_hwservice, hwservice_manager_type, protected_hwservice;
+type vendor_qccsyshal_hwservice, coredomain_hwservice, hwservice_manager_type, protected_hwservice;
+type vendor_sigmahal_hwservice, hwservice_manager_type, protected_hwservice;
+hal_attribute_hwservice(hal_wristorientation, hal_wristorientation_hwservice)
+hal_attribute_hwservice(hal_lefty, hal_lefty_hwservice)
+
+# Properties.
+type build_skip_setup_prop, property_type, system_property_type, system_public_property_type;
+type build_skip_to_retail_prop, property_type, system_property_type, system_public_property_type;
+type enable_charging_experience_prop, property_type, system_property_type, system_restricted_property_type;
+type fastpair_oem_prop, property_type, system_property_type, system_public_property_type;
+type oem_companion_prop, property_type, system_property_type, system_public_property_type;
+type vendor_bt_prop, extended_core_property_type, property_type;
+type vendor_mm_parser_prop, extended_core_property_type, property_type;
+type vendor_persist_camera_prop, extended_core_property_type, property_type;
+type vendor_persist_dpm_prop, extended_core_property_type, property_type;
+type vendor_sys_video_prop, extended_core_property_type, property_type;
+type vendor_wlc_prop, extended_core_property_type, property_type;
+type wrist_orientation_prop, property_type, system_property_type, system_restricted_property_type;
+
+# Binder services.
+type vendor_usta_app_service, app_api_service, service_manager_type, system_api_service;
+
+# Files, sockets, devices.
+type init-unified_exec, exec_type, file_type, system_file_type;
+type oem_data_file, core_data_file_type, data_file_type, file_type;
+type persist_file, file_type;
+type sysfs_emmc_devices_0001, fs_type, sysfs_type;
+type vendor_dpmtcm_socket, coredomain_socket, file_type, mlstrustedobject;
+type vendor_elabel_data_file, core_data_file_type, data_file_type, file_type;
+type vendor_seempdw_socket, coredomain_socket, file_type, mlstrustedobject;
+type vendor_smcinvoke_device, dev_type;
+type wfdservice_exec, exec_type, file_type, system_file_type;
+
+# Domains of stock system_ext components (Qualcomm and Wear OS apps and daemons).
+# Not present in SecondOS; declared only so vendor rules naming them resolve.
+type init-unified;
+type vendor_dataservice_app;
+type vendor_dpmd;
+type vendor_dun-server;
+type vendor_fm_app;
+type vendor_location_app;
+type vendor_mmi_sys;
+type vendor_perfservice;
+type vendor_qcc_app;
+type vendor_qcc_trd;
+type vendor_qcc_utils_app;
+type vendor_qspmsvc;
+type vendor_qtelephony;
+type vendor_qvrd;
+type vendor_seempd;
+type vendor_sys_sxrd;
+type vendor_vpsservice;
+type wfdservice;

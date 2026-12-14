@@ -1,0 +1,3 @@
+# Wrist setting read by the stock Wear OS HALs (sensors, sidekick graphics, wrist
+# orientation); the vendor policy grants them read access to this type only.
+persist.sys.wrist_orientation       u:object_r:wrist_orientation_prop:s0

@@ -1,0 +1,2 @@
+# Root symlink /persist -> /mnt/vendor/persist (BOARD_ROOT_EXTRA_SYMLINKS), labeled as on the stock system.
+/persist                u:object_r:mnt_vendor_file:s0

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hardware of the Montblanc Summit 3 not declared by the stock vendor partition.
+     Stock Wear OS declared these in its system partition; the vendor partition
+     covers Bluetooth LE, Wi-Fi, GPS, multitouch and most sensors. Only hardware
+     the stock system declared is listed here. NFC is left out for now. -->
+<permissions>
+    <feature name="android.hardware.bluetooth" />
+    <feature name="android.hardware.touchscreen" />
+    <feature name="android.hardware.microphone" />
+    <feature name="android.hardware.location" />
+    <feature name="android.hardware.sensor.heartrate" />
+    <feature name="android.hardware.screen.portrait" />
+</permissions>
