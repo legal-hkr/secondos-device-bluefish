@@ -3,6 +3,9 @@
 
 $(call inherit-product, vendor/secondos/config/secondos.mk)
 
+# SecondOS boot animation, made for this round 416 x 416 px screen
+$(call inherit-product, vendor/secondos/bootanimation/bootanimation.mk)
+
 PRODUCT_NAME := secondos_bluefish
 PRODUCT_DEVICE := bluefish
 PRODUCT_MANUFACTURER := Montblanc
