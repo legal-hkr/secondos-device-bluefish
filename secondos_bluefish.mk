@@ -28,6 +28,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/permissions/bluefish-hardware.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/bluefish-hardware.xml
 
+# The round screen, for the framework (overlay/): Configuration.isScreenRound.
+PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+
 # Stock values (Wear OS 074): 416x416 round panel at 320 dpi.
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=320

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Montblanc Summit 3's screen, for the framework. -->
+<resources>
+    <!-- The screen is round (416 x 416 px). Android reports it to apps (Configuration.isScreenRound), and
+         Wear Compose follows it: a swiped-away screen clipped to the circle, curved TimeText and scroll
+         indicator. The main display's own flag (config_mainBuiltInDisplayIsRound) defaults to this one. -->
+    <bool name="config_windowIsRound">true</bool>
+</resources>
