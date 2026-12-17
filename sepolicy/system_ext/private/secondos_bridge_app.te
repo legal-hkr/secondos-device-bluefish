@@ -1,0 +1,19 @@
+# The SecondOS bridge (sh.hnet.watch.bridge, secondos-vendor/apps/bridge): the watch's side of the phone link,
+# signed with the platform key. Its own domain, as AOSP's per-app domains (traceur_app), instead of platform_app:
+# what a platform app has that the bridge uses, and the time and time zone detectors, which in Android 11 only
+# radio may find. The bridge hands them the phone's time and zone (bridge LOGIKA-2 §5); as platform_app the lookup
+# was refused and the suggestions never reached system_server.
+
+type secondos_bridge_app, domain;
+typeattribute secondos_bridge_app coredomain;
+
+app_domain(secondos_bridge_app)
+
+# The link: GATT and L2CAP sockets from the Bluetooth stack.
+bluetooth_domain(secondos_bridge_app)
+
+# The framework's services, as platform_app.
+allow secondos_bridge_app { app_api_service system_api_service }:service_manager find;
+
+# The phone's time and zone (TimeDetector.suggestNetworkTime, TimeZoneDetector.suggestManualTimeZone).
+allow secondos_bridge_app { timedetector_service timezonedetector_service }:service_manager find;

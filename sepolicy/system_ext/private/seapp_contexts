@@ -1,0 +1,2 @@
+# The SecondOS bridge in its own domain (secondos_bridge_app.te); the rest of the platform-signed apps stay platform_app.
+user=_app seinfo=platform name=sh.hnet.watch.bridge domain=secondos_bridge_app type=app_data_file levelFrom=user
