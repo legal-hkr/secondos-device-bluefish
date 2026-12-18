@@ -1,0 +1,2 @@
+# The top button: as the stock gpio-keys.kl, and waking the watch as the bottom button does (gpio-keys.idc).
+key 264   STEM_PRIMARY   WAKE

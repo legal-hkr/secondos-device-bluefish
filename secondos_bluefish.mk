@@ -15,13 +15,15 @@ PRODUCT_MODEL := Summit 3
 PRODUCT_SHIPPING_API_LEVEL := 30
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Input: the crown (rotary encoder on the BG co-processor) and the touchscreen.
+# Input: the crown (rotary encoder on the BG co-processor), the touchscreen and the top button's wake flag.
 # The stock vendor partition carries the key layouts of the buttons; these files
 # lived in the stock system partition.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/input/bg-spi.idc:$(TARGET_COPY_OUT_SYSTEM)/usr/idc/bg-spi.idc \
     $(LOCAL_PATH)/input/raydium_ts.idc:$(TARGET_COPY_OUT_SYSTEM)/usr/idc/raydium_ts.idc \
-    $(LOCAL_PATH)/input/raydium_ts.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/raydium_ts.kl
+    $(LOCAL_PATH)/input/raydium_ts.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/raydium_ts.kl \
+    $(LOCAL_PATH)/input/gpio-keys.idc:$(TARGET_COPY_OUT_SYSTEM)/usr/idc/gpio-keys.idc \
+    $(LOCAL_PATH)/input/secondos-gpio-keys.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/secondos-gpio-keys.kl
 
 # Hardware features the stock vendor partition leaves to the system partition
 # (without android.hardware.bluetooth, system_server does not start Bluetooth).
