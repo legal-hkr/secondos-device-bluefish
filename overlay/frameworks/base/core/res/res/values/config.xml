@@ -56,4 +56,12 @@
          the screen's own it showed as a third brightness in between (DisplayPowerController takes 0.04 off in
          any case; tried in secondos-109, owner: worse). -->
     <integer name="config_maximumScreenDimDuration">0</integer>
+
+    <!-- The always-on screen: this watch's panel keeps its picture by itself in its low-power state, so the processor
+         may sleep while the screen shows the face – Android lets it only when told that sleeping doesn't hang on
+         the screen being off. And "not in use" (the power HAL's interactive mode, which on this watch turns the
+         crown's rotation sensor off) follows the watch being asleep, not its screen being dark. Both as the
+         factory system had them. -->
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
 </resources>
