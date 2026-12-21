@@ -45,4 +45,15 @@
     <integer name="config_autoBrightnessDarkeningLightDebounce">10000</integer>
     <integer name="config_autoBrightnessLightSensorRate">1000</integer>
     <integer name="config_autoBrightnessInitialLightSensorRate">100</integer>
+
+    <!-- No dimming before the screen sleeps. Android dims the screen for the last part of its timeout – a warning
+         for a phone in the hand; on the watch the face went dark for three seconds, then off or to the always-on
+         screen, which the owner found ugly either way. 0: the screen keeps its brightness until it sleeps (the
+         factory system: 1 ms).
+         The dimmed brightness itself (config_screenBrightnessDimFloat) stays Android's 0.05: the screen is still
+         at it for the tenth of a second between the start of sleep and the doze dream's first word, and next to
+         black is what hides that moment – the always-on screen then comes in at its own brightness. Raised to
+         the screen's own it showed as a third brightness in between (DisplayPowerController takes 0.04 off in
+         any case; tried in secondos-109, owner: worse). -->
+    <integer name="config_maximumScreenDimDuration">0</integer>
 </resources>
