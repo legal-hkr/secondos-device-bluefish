@@ -5,4 +5,44 @@
          Wear Compose follows it: a swiped-away screen clipped to the circle, curved TimeText and scroll
          indicator. The main display's own flag (config_mainBuiltInDisplayIsRound) defaults to this one. -->
     <bool name="config_windowIsRound">true</bool>
+
+    <!-- Automatic brightness: the watch has an ambient light sensor (ltr308), and without this flag and a curve
+         Android builds no automatic brightness at all – the "automatic" setting then changes nothing. The curve is
+         this watch's own calibration, as its factory system had it (its panel, its sensor behind its glass):
+         config_autoBrightnessLevels are the lux values at which the brightness steps up, the first step being
+         everything below the first of them; config_autoBrightnessLcdBacklightValues are the brightness of each
+         step, 0 to 255, one more than there are levels. Android draws a smooth curve through the points. -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+        <item>400</item>
+        <item>500</item>
+        <item>800</item>
+        <item>1000</item>
+        <item>1600</item>
+        <item>5000</item>
+        <item>10000</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>39</item>
+        <item>98</item>
+        <item>121</item>
+        <item>150</item>
+        <item>158</item>
+        <item>161</item>
+        <item>166</item>
+        <item>169</item>
+        <item>170</item>
+        <item>200</item>
+        <item>254</item>
+    </integer-array>
+    <!-- How long the light has to stay brighter, and darker, before the screen follows (ms): up quickly, a watch is
+         looked at for seconds; down slowly, a sleeve's shadow isn't dusk. And how often the sensor is read (ms),
+         the first reading after the screen comes on sooner. The factory system's values. -->
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1500</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">10000</integer>
+    <integer name="config_autoBrightnessLightSensorRate">1000</integer>
+    <integer name="config_autoBrightnessInitialLightSensorRate">100</integer>
 </resources>
