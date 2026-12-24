@@ -1,0 +1,28 @@
+SecondOS – Montblanc Summit 3 (secondos-device-bluefish)
+Copyright (C) 2026 HKr
+
+secondos-device-bluefish is free software under the GNU General Public License, version 3 (the file LICENSE), with the
+additional permission below. Files that come from other projects keep their own licenses: they are listed
+at the end.
+
+
+Additional permission under section 7 of the GNU General Public License, version 3
+
+Apps and watch faces that only run on SecondOS may be under any license. As an additional permission under
+section 7 of the GNU General Public License, version 3, the copyright holders of secondos-device-bluefish allow you to run
+independent apps and watch faces on SecondOS and to distribute them together with it, also when they load its
+shared libraries (such as clockwork-ambient) or exchange data with it through its interfaces: services, content
+providers, broadcasts, complications and tiles. Doing so alone doesn't bring such an app or watch face under the
+GNU General Public License. An app or a watch face is independent if it contains no code of SecondOS beyond what
+using those interfaces takes.
+
+This permission doesn't extend to changed versions of SecondOS's own code, which stay under the GNU General
+Public License. If you change secondos-device-bluefish, you may extend this permission to your version, but you don't have to; if
+you don't want to, delete this statement from your version.
+
+
+Works of others
+
+The Linux Foundation, BSD 3-Clause License (its text stands in each of the files):
+
+- input/bg-spi.idc, input/raydium_ts.idc, input/raydium_ts.kl: the configuration of the crown and the touchscreen.
